@@ -1,0 +1,15 @@
+{
+  "name": "stubllm-server",
+  "version": "0.1.0",
+  "description": "Deterministic HTTP stub server for canned LLM prompt responses.",
+  "type": "module",
+  "bin": {
+    "stubllm": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "author": "Caleb Sutton",
+  "license": "MIT"
+}
