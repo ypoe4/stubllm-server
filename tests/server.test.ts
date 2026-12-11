@@ -83,3 +83,16 @@ test('server reports unmatched prompts and invalid bodies', async () => {
     assert.equal(invalid.status, 400);
   });
 });
+
+test('fixture status overrides the default', async () => {
+  await withServer(async (base) => {
+    const response = await fetch(`${base}/v1/chat/completions`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ messages: [{ role: 'user', content: 'please fail' }] }),
+    });
+    assert.equal(response.status, 503);
+    const body = (await response.json()) as { matched: string };
+    assert.equal(body.matched, 'fail');
+  });
+});
